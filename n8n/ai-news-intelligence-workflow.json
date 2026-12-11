@@ -1,0 +1,249 @@
+{
+  "name": "AI News Intelligence System - Daily Newsroom Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-trigger",
+      "name": "Schedule Trigger (Mỗi 6 giờ)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 360]
+    },
+    {
+      "parameters": {
+        "url": "https://vnexpress.net/rss/thoi-su.rss"
+      },
+      "id": "node-rss-vnexpress",
+      "name": "RSS VnExpress (Tier 1)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [460, 80]
+    },
+    {
+      "parameters": {
+        "url": "https://tuoitre.vn/rss/thoi-su.rss"
+      },
+      "id": "node-rss-tuoitre",
+      "name": "RSS Tuổi Trẻ (Tier 1)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [460, 220]
+    },
+    {
+      "parameters": {
+        "url": "https://dantri.com.vn/rss/xa-hoi.rss"
+      },
+      "id": "node-rss-dantri",
+      "name": "RSS Dân Trí (Tier 1)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [460, 360]
+    },
+    {
+      "parameters": {
+        "url": "https://thanhnien.vn/rss/thoi-su.rss"
+      },
+      "id": "node-rss-thanhnien",
+      "name": "RSS Thanh Niên (Tier 1)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [460, 500]
+    },
+    {
+      "parameters": {
+        "url": "https://trends.google.com/trending/rss?geo=VN"
+      },
+      "id": "node-rss-gtrends",
+      "name": "Google Trends VN (Tier 3)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [460, 640]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=(TikTok+OR+Facebook+OR+%22x%C3%B4n+xao%22)+when:1d&hl=vi&gl=VN&ceid=VN:vi"
+      },
+      "id": "node-rss-social",
+      "name": "Social Radar TikTok/FB (Tier 3)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [460, 780]
+    },
+    {
+      "parameters": {
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCabsTV34JwALXKGMqHpvUiA"
+      },
+      "id": "node-rss-youtube",
+      "name": "YouTube VTV24 (Tier 1)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [460, 920]
+    },
+    {
+      "parameters": {
+        "numberInputs": 7
+      },
+      "id": "node-merge-sources",
+      "name": "Merge Đa Nguồn Tin",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [760, 440]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Chuẩn hóa, lọc trùng & gom cụm sự kiện tiếng Việt\nconst STOP = new Set(['va','cua','cho','trong','voi','tai','tu','den','ve','la','duoc','bi','da','dang','se','khong','nhung','cac','mot','nhieu','nguoi','sau','khi','tren','theo','qua','ra','vao','do','vi','de','ma','nay','co','su','viec','tin','video','anh','clip','nong','moi']);\nconst TIER1 = ['vnexpress','tuoitre','tuổi trẻ','dantri','dân trí','thanhnien','thanh niên','laodong','vietnamnet','vtv'];\nconst TIER2 = ['kenh14','cafef','soha','znews','saostar','24h'];\n\nconst norm = (s='') => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9\\s]/g,' ').replace(/\\s+/g,' ').trim();\nconst tokens = (s='') => norm(s).split(' ').filter(w => w.length >= 2 && !STOP.has(w));\n\nfunction detectMeta(item) {\n  const link = (item.link || '').toLowerCase();\n  let outlet = item.creator || item.source || 'Không rõ';\n  let tier = 'tier3';\n  let platform = 'Báo điện tử';\n  if (link.includes('vnexpress.net')) { outlet = 'VnExpress'; tier = 'tier1'; }\n  else if (link.includes('tuoitre.vn')) { outlet = 'Tuổi Trẻ'; tier = 'tier1'; }\n  else if (link.includes('dantri.com.vn')) { outlet = 'Dân Trí'; tier = 'tier1'; }\n  else if (link.includes('thanhnien.vn')) { outlet = 'Thanh Niên'; tier = 'tier1'; }\n  else if (link.includes('youtube.com')) { outlet = 'YouTube VTV24'; tier = 'tier1'; platform = 'YouTube'; }\n  else if (link.includes('trends.google')) { outlet = 'Google Trends VN'; tier = 'tier3'; platform = 'Google Trends'; }\n  else {\n    const lo = outlet.toLowerCase();\n    if (TIER1.some(t => lo.includes(t))) tier = 'tier1';\n    else if (TIER2.some(t => lo.includes(t))) tier = 'tier2';\n    else platform = 'TikTok / Facebook';\n  }\n  return { outlet, tier, platform };\n}\n\nconst seenUrls = new Set();\nconst normalized = [];\nfor (const raw of $input.all()) {\n  const d = raw.json;\n  if (!d.title) continue;\n  const urlKey = (d.link || d.title).split('?')[0].toLowerCase();\n  if (seenUrls.has(urlKey)) continue;\n  seenUrls.add(urlKey);\n  const meta = detectMeta(d);\n  normalized.push({\n    title: String(d.title).trim(),\n    description: String(d.contentSnippet || d.content || '').replace(/<[^>]+>/g,' ').trim().slice(0, 320),\n    url: d.link || '',\n    publishedAt: d.isoDate || d.pubDate || new Date().toISOString(),\n    ...meta,\n    tokenSet: new Set(tokens(d.title))\n  });\n}\n\nconst clusters = [];\nfor (const art of normalized) {\n  let best = null, bestSim = 0;\n  for (const c of clusters) {\n    let inter = 0;\n    for (const t of art.tokenSet) if (c.tokens.has(t)) inter++;\n    const sim = (2 * inter) / Math.max(1, art.tokenSet.size + c.tokens.size);\n    if (sim >= 0.38 && sim > bestSim) { bestSim = sim; best = c; }\n  }\n  if (best) {\n    best.articles.push(art);\n  } else {\n    clusters.push({ tokens: new Set(art.tokenSet), articles: [art] });\n  }\n}\n\nconst rankedClusters = clusters.map((c, idx) => {\n  const tier1 = [...new Set(c.articles.filter(a => a.tier === 'tier1').map(a => a.outlet))];\n  const tier2 = [...new Set(c.articles.filter(a => a.tier === 'tier2').map(a => a.outlet))];\n  const tier3 = [...new Set(c.articles.filter(a => a.tier === 'tier3').map(a => a.outlet))];\n  const outlets = [...new Set(c.articles.map(a => a.outlet))];\n  return {\n    clusterId: `n8n-evt-${Date.now().toString(36)}-${idx + 1}`,\n    representativeTitle: c.articles[0].title,\n    articleCount: c.articles.length,\n    uniqueOutletCount: outlets.length,\n    outlets,\n    tier1Outlets: tier1,\n    tier2Outlets: tier2,\n    tier3Outlets: tier3,\n    hasGoogleTrends: tier3.includes('Google Trends VN'),\n    articles: c.articles.slice(0, 6).map(({ tokenSet, ...rest }) => rest)\n  };\n}).sort((a, b) => (b.uniqueOutletCount * 10 + b.tier1Outlets.length * 8) - (a.uniqueOutletCount * 10 + a.tier1Outlets.length * 8));\n\nreturn rankedClusters.slice(0, 15).map(c => ({ json: c }));"
+      },
+      "id": "node-cluster-events",
+      "name": "Lọc trùng & Gom sự kiện (Code)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1020, 440]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $env.GEMINI_API_KEY }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ systemInstruction: { parts: [{ text: 'Bạn là AI News Analyst - Biên tập viên chọn đề tài tin tức hằng ngày. Phân tích cụm sự kiện và trả về DUY NHẤT JSON với các trường: topicTitle, category, summary, trendStatus (Đang tăng|Ổn định|Giảm quan tâm), trendReason, verificationStatus (Đã xác minh|Đang được đưa tin|Chưa xác minh), verificationCode (VERIFIED|REPORTED|UNVERIFIED), verifiedFacts (mảng), unconfirmedDetails (mảng), editorialGuardrail, scoreBreakdown ({heat,impact,engagement,credibility,visualPotential}), priorityScore (0-100), priorityReason, recommendedFormat (News Shorts|News Explainer|Social Storytelling), formatReason, contentIdea ({hook3s,titleOptions,storyAngle,outline,ctaQuestion,searchKeywords}). QUY TẮC CỨNG: Nếu không có nguồn Tier 1/Tier 2 mà chỉ có MXH/Trends, BẮT BUỘC verificationStatus = Chưa xác minh. Không biến tin đồn thành sự thật.' }] }, contents: [{ role: 'user', parts: [{ text: JSON.stringify($json) }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) }}"
+      },
+      "id": "node-ai-analyst",
+      "name": "AI News Analyst (Gemini API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1300, 440]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Hậu kiểm nguyên tắc xác minh 3 cấp & chuẩn hóa dòng cho Google Sheets + Dashboard\nconst clusterItems = $('Lọc trùng & Gom sự kiện (Code)').all();\nconst aiItems = $input.all();\nconst today = new Date().toISOString().slice(0, 10);\nconst rows = [];\n\nfor (let i = 0; i < aiItems.length; i++) {\n  const cluster = clusterItems[i]?.json || {};\n  const rawText = aiItems[i].json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\n  let parsed = {};\n  try { parsed = JSON.parse(rawText); } catch (e) { parsed = {}; }\n\n  const hasTier1 = (cluster.tier1Outlets || []).length > 0;\n  const hasTier2 = (cluster.tier2Outlets || []).length > 0;\n\n  // HARD GUARDRAIL: Không cho phép AI nâng khống tin chỉ từ MXH thành Đã xác minh\n  let vStatus = parsed.verificationStatus || 'Đang được đưa tin';\n  let vCode = parsed.verificationCode || 'REPORTED';\n  if (!hasTier1 && !hasTier2) {\n    vStatus = 'Chưa xác minh';\n    vCode = 'UNVERIFIED';\n  } else if (!hasTier1 && vCode === 'VERIFIED') {\n    vStatus = 'Đang được đưa tin';\n    vCode = 'REPORTED';\n  }\n\n  rows.push({\n    json: {\n      date: today,\n      id: cluster.clusterId,\n      topicTitle: parsed.topicTitle || cluster.representativeTitle,\n      category: parsed.category || 'Xã hội',\n      summary: parsed.summary || '',\n      verificationStatus: vStatus,\n      verificationCode: vCode,\n      trendStatus: parsed.trendStatus || 'Ổn định',\n      trendReason: parsed.trendReason || '',\n      priorityScore: Number(parsed.priorityScore || 65),\n      priorityReason: parsed.priorityReason || '',\n      scoreBreakdown: parsed.scoreBreakdown || { heat: 15, impact: 15, engagement: 12, credibility: 10, visualPotential: 10 },\n      recommendedFormat: parsed.recommendedFormat || 'News Shorts',\n      formatReason: parsed.formatReason || '',\n      verifiedFacts: parsed.verifiedFacts || [],\n      unconfirmedDetails: parsed.unconfirmedDetails || [],\n      editorialGuardrail: parsed.editorialGuardrail || 'Dẫn rõ nguồn trước khi đưa tin.',\n      contentIdea: parsed.contentIdea || { hook3s: '', titleOptions: [], storyAngle: '', outline: [], ctaQuestion: '', searchKeywords: [] },\n      evidence: cluster,\n      // Các cột phẳng để ghi trực tiếp Google Sheets\n      sheetRow: {\n        'Ngày': today,\n        'Mã sự kiện': cluster.clusterId,\n        'Chủ đề': parsed.topicTitle || cluster.representativeTitle,\n        'Chuyên mục': parsed.category || 'Xã hội',\n        'Trạng thái xác minh': vStatus,\n        'Xu hướng': parsed.trendStatus || 'Ổn định',\n        'Điểm ưu tiên': Number(parsed.priorityScore || 65),\n        'Số nguồn': cluster.uniqueOutletCount || 1,\n        'Nguồn dẫn chứng': (cluster.outlets || []).join(', '),\n        'Định dạng video': parsed.recommendedFormat || 'News Shorts',\n        'Hook 3s': parsed.contentIdea?.hook3s || '',\n        'Tiêu đề đề xuất': (parsed.contentIdea?.titleOptions || []).join(' | '),\n        'Góc kể chuyện': parsed.contentIdea?.storyAngle || '',\n        'Thông tin đã xác nhận': (parsed.verifiedFacts || []).join(' ; '),\n        'Thông tin chưa rõ': (parsed.unconfirmedDetails || []).join(' ; '),\n        'Cảnh báo biên tập': parsed.editorialGuardrail || '',\n        'Từ khóa tư liệu': (parsed.contentIdea?.searchKeywords || []).join(', '),\n        'Link bài gốc': (cluster.articles || []).map(a => a.url).filter(Boolean).slice(0, 3).join(' | '),\n        'Trạng thái sản xuất': 'Chờ duyệt'\n      }\n    }\n  });\n}\n\nrows.sort((a, b) => b.json.priorityScore - a.json.priorityScore);\nreturn rows.slice(0, 10).map((r, idx) => {\n  r.json.rank = idx + 1;\n  r.json.sheetRow['Xếp hạng'] = idx + 1;\n  return r;\n});"
+      },
+      "id": "node-guardrail-format",
+      "name": "Hậu kiểm 3 cấp xác minh & Top 10",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1580, 440]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Daily_News_DB",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["Mã sự kiện"]
+        }
+      },
+      "id": "node-google-sheets",
+      "name": "Google Sheets - Lưu Database",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1880, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3200/api/webhook/n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source: 'n8n-pipeline', generatedAt: new Date().toISOString(), topTopics: $input.all().map(i => i.json) }) }}"
+      },
+      "id": "node-push-dashboard",
+      "name": "Đẩy Top 10 lên Daily News Dashboard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1880, 560]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger (Mỗi 6 giờ)": {
+      "main": [
+        [
+          { "node": "RSS VnExpress (Tier 1)", "type": "main", "index": 0 },
+          { "node": "RSS Tuổi Trẻ (Tier 1)", "type": "main", "index": 0 },
+          { "node": "RSS Dân Trí (Tier 1)", "type": "main", "index": 0 },
+          { "node": "RSS Thanh Niên (Tier 1)", "type": "main", "index": 0 },
+          { "node": "Google Trends VN (Tier 3)", "type": "main", "index": 0 },
+          { "node": "Social Radar TikTok/FB (Tier 3)", "type": "main", "index": 0 },
+          { "node": "YouTube VTV24 (Tier 1)", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "RSS VnExpress (Tier 1)": {
+      "main": [[{ "node": "Merge Đa Nguồn Tin", "type": "main", "index": 0 }]]
+    },
+    "RSS Tuổi Trẻ (Tier 1)": {
+      "main": [[{ "node": "Merge Đa Nguồn Tin", "type": "main", "index": 1 }]]
+    },
+    "RSS Dân Trí (Tier 1)": {
+      "main": [[{ "node": "Merge Đa Nguồn Tin", "type": "main", "index": 2 }]]
+    },
+    "RSS Thanh Niên (Tier 1)": {
+      "main": [[{ "node": "Merge Đa Nguồn Tin", "type": "main", "index": 3 }]]
+    },
+    "Google Trends VN (Tier 3)": {
+      "main": [[{ "node": "Merge Đa Nguồn Tin", "type": "main", "index": 4 }]]
+    },
+    "Social Radar TikTok/FB (Tier 3)": {
+      "main": [[{ "node": "Merge Đa Nguồn Tin", "type": "main", "index": 5 }]]
+    },
+    "YouTube VTV24 (Tier 1)": {
+      "main": [[{ "node": "Merge Đa Nguồn Tin", "type": "main", "index": 6 }]]
+    },
+    "Merge Đa Nguồn Tin": {
+      "main": [[{ "node": "Lọc trùng & Gom sự kiện (Code)", "type": "main", "index": 0 }]]
+    },
+    "Lọc trùng & Gom sự kiện (Code)": {
+      "main": [[{ "node": "AI News Analyst (Gemini API)", "type": "main", "index": 0 }]]
+    },
+    "AI News Analyst (Gemini API)": {
+      "main": [[{ "node": "Hậu kiểm 3 cấp xác minh & Top 10", "type": "main", "index": 0 }]]
+    },
+    "Hậu kiểm 3 cấp xác minh & Top 10": {
+      "main": [
+        [
+          { "node": "Google Sheets - Lưu Database", "type": "main", "index": 0 },
+          { "node": "Đẩy Top 10 lên Daily News Dashboard", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Ho_Chi_Minh"
+  }
+}

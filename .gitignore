@@ -1,0 +1,16 @@
+# Runtime settings & secrets (API keys, webhook URLs)
+data/runtime-settings.json
+.env
+.env.local
+
+# Ephemeral daily scan caches & exports (sample-daily-brief.json is kept)
+data/latest-daily-brief.json
+data/manual-social-signals.json
+data/daily-news-*.csv
+data/history/
+
+# Dependencies & OS/log files
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

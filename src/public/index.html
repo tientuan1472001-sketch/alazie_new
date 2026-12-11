@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI News Intelligence System — Daily Newsroom Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div>
+          <h1>AI News Intelligence System</h1>
+          <p class="subtitle">Tìm kiếm · Gom sự kiện · Kiểm chứng 3 cấp · Đề xuất chủ đề đáng làm mỗi ngày</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="ollamaBadge" class="pill pill-neutral" title="Trạng thái AI Local (Ollama) trên máy">Ollama: Đang kiểm tra...</span>
+        <select id="historySelect" class="select-input" title="Xem lại lịch sử bản tin lưu local theo ngày" style="padding:7px 10px;">
+          <option value="LATEST">Bản tin mới nhất</option>
+        </select>
+        <button id="btnAddSocial" class="btn btn-ghost" title="Dán link TikTok hoặc tin nóng MXH để kiểm chứng & dựng kịch bản">
+          + Quét link TikTok / MXH
+        </button>
+        <button id="btnSyncSheets" class="btn btn-ghost" title="Đẩy Top 10 lên Google Sheets">
+          Đồng bộ Sheets
+        </button>
+        <a href="/api/export/csv" class="btn btn-ghost" title="Tải file CSV chuẩn Google Sheets">
+          Xuất CSV
+        </a>
+        <button id="btnSettings" class="btn btn-ghost" title="Cấu hình Gemini/OpenAI, n8n & Google Sheets">
+          Cài đặt &amp; n8n
+        </button>
+        <button id="btnScanNow" class="btn btn-primary">
+          <span class="btn-dot"></span>
+          Quét tin mới ngay
+        </button>
+      </div>
+    </header>
+
+    <!-- 5-STAGE ARCHITECTURE PIPELINE BAR -->
+    <section class="pipeline-strip" aria-label="Kiến trúc luồng xử lý">
+      <div class="pipe-node">
+        <span class="pipe-step">01</span>
+        <div>
+          <strong>NGUỒN TIN</strong>
+          <small id="pipeSources">Báo điện tử · Trends · YouTube · MXH</small>
+        </div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node">
+        <span class="pipe-step">02</span>
+        <div>
+          <strong>n8n / BỘ ĐIỀU PHỐI</strong>
+          <small id="pipeClusters">Lọc trùng · Gom cụm sự kiện</small>
+        </div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node">
+        <span class="pipe-step">03</span>
+        <div>
+          <strong>AI NEWS ANALYST</strong>
+          <small>Phân loại · Kiểm chứng 3 cấp · Chấm điểm</small>
+        </div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node">
+        <span class="pipe-step">04</span>
+        <div>
+          <strong>GOOGLE SHEETS DB</strong>
+          <small id="pipeSheets">Lưu nguồn · Điểm · Trạng thái xác minh</small>
+        </div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node pipe-node-active">
+        <span class="pipe-step">05</span>
+        <div>
+          <strong>DAILY DASHBOARD</strong>
+          <small id="pipeUpdated">Top 10 chủ đề đáng làm hôm nay</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- WARNING / STATUS BANNER -->
+    <div id="alertBanner" class="alert-banner hidden"></div>
+
+    <!-- KPI SUMMARY -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Bài viết thu thập</span>
+        <strong id="kpiRaw" class="kpi-value">0</strong>
+        <span id="kpiSourcesSub" class="kpi-sub">Đang chờ quét</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Sự kiện gom được</span>
+        <strong id="kpiClusters" class="kpi-value">0</strong>
+        <span class="kpi-sub">Đã loại tin trùng lặp</span>
+      </div>
+      <div class="kpi-card kpi-verified">
+        <span class="kpi-label">Đã xác minh</span>
+        <strong id="kpiVerified" class="kpi-value">0</strong>
+        <span class="kpi-sub">Có nguồn chính thống xác nhận</span>
+      </div>
+      <div class="kpi-card kpi-reported">
+        <span class="kpi-label">Đang được đưa tin</span>
+        <strong id="kpiReported" class="kpi-value">0</strong>
+        <span class="kpi-sub">Đã lên báo, cần dẫn nguồn kỹ</span>
+      </div>
+      <div class="kpi-card kpi-unverified">
+        <span class="kpi-label">Chưa xác minh</span>
+        <strong id="kpiUnverified" class="kpi-value">0</strong>
+        <span class="kpi-sub">Chỉ từ MXH · Cấm khẳng định</span>
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filter-bar">
+      <div class="filter-group" id="verificationFilters">
+        <button class="chip active" data-ver="ALL">Tất cả xác minh</button>
+        <button class="chip chip-ver" data-ver="VERIFIED">Đã xác minh</button>
+        <button class="chip chip-rep" data-ver="REPORTED">Đang được đưa tin</button>
+        <button class="chip chip-unv" data-ver="UNVERIFIED">Chưa xác minh</button>
+      </div>
+
+      <div class="filter-controls">
+        <select id="platformFilter" class="select-input">
+          <option value="ALL">Tất cả nền tảng</option>
+          <option value="TikTok">TikTok (Radar &amp; Link)</option>
+          <option value="Báo điện tử">Báo điện tử</option>
+          <option value="YouTube">YouTube</option>
+          <option value="Google Trends">Google Trends</option>
+          <option value="Facebook">Facebook</option>
+        </select>
+
+        <select id="formatFilter" class="select-input">
+          <option value="ALL">Tất cả định dạng video</option>
+          <option value="News Shorts">News Shorts (30-60s)</option>
+          <option value="News Explainer">News Explainer (1.5-3p)</option>
+          <option value="Social Storytelling">Social Storytelling (1-2p)</option>
+        </select>
+
+        <select id="categoryFilter" class="select-input">
+          <option value="ALL">Tất cả chuyên mục</option>
+        </select>
+
+        <input id="searchInput" type="search" class="text-input" placeholder="Tìm chủ đề, nguồn, từ khóa..." />
+      </div>
+    </section>
+
+    <!-- MAIN 2-COLUMN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: TOP 10 & RADAR TOPICS LIST -->
+      <section class="topics-column">
+        <div class="section-head" style="flex-wrap:wrap; gap:8px;">
+          <div class="filter-group" id="feedTabs">
+            <button class="chip active" data-feed="top10">Top 10 đáng làm nhất</button>
+            <button class="chip" data-feed="tiktok" id="tabTikTokCount">TikTok &amp; MXH Viral</button>
+            <button class="chip" data-feed="trends" id="tabTrendsCount">Google Trends VN</button>
+            <button class="chip" data-feed="all" id="tabAllCount">Tất cả tin nóng</button>
+          </div>
+          <span id="visibleCount" class="muted">0 chủ đề</span>
+        </div>
+        <div id="topicsList" class="topics-list"></div>
+      </section>
+
+      <!-- RIGHT: EDITORIAL DEEP-DIVE INSPECTOR -->
+      <aside class="inspector-column">
+        <div id="inspectorPanel" class="inspector-card">
+          <div class="empty-state">
+            Chọn một chủ đề bên trái để xem hồ sơ kiểm chứng 3 cấp, điểm ưu tiên và ý tưởng kịch bản.
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD SOCIAL SIGNAL (TIKTOK / FACEBOOK / YOUTUBE) -->
+  <div id="socialModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="socialModal"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Quét link TikTok &amp; Kiểm chứng tín hiệu MXH</h3>
+        <button class="icon-btn" data-close="socialModal">✕</button>
+      </div>
+      <p class="muted">
+        Dán trực tiếp link video TikTok (bấm <strong>Tự lấy từ link</strong> để lấy caption &amp; tên kênh tự động) hoặc nhập nội dung đang viral. Hệ thống sẽ đối chiếu với báo chính thống hôm nay, gắn nhãn kiểm chứng 3 cấp và dựng sẵn kịch bản!
+      </p>
+      <form id="socialForm" class="form-stack">
+        <label>
+          <span>Nền tảng phát hiện</span>
+          <select id="socialPlatform" class="select-input full">
+            <option value="TikTok">TikTok</option>
+            <option value="Facebook">Facebook</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Threads / Diễn đàn">Threads / Diễn đàn</option>
+          </select>
+        </label>
+        <label>
+          <span>Link video TikTok / bài đăng MXH</span>
+          <div style="display:flex; gap:8px;">
+            <input id="socialUrl" type="url" class="text-input full" placeholder="https://www.tiktok.com/@.../video/... hoặc vt.tiktok.com/..." />
+            <button id="btnInspectTikTok" type="button" class="btn btn-ghost" style="white-space:nowrap;">Tự lấy từ link</button>
+          </div>
+        </label>
+        <label>
+          <span>Tiêu đề / Nội dung sự việc đang lan truyền *</span>
+          <input id="socialTitle" type="text" class="text-input full" required placeholder="Tự động điền khi dán link TikTok, hoặc tự nhập..." />
+        </label>
+        <label>
+          <span>Kênh / Nguồn đăng (tùy chọn)</span>
+          <input id="socialOutlet" type="text" class="text-input full" placeholder="VD: TikTok @tenkenh" />
+        </label>
+        <label>
+          <span>Mô tả thêm bối cảnh</span>
+          <textarea id="socialDesc" rows="3" class="text-input full" placeholder="Tóm tắt những gì đang được lan truyền hoặc các chi tiết chưa rõ..."></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="socialModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Đối chiếu báo chí &amp; Dựng kịch bản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS + N8N + GOOGLE SHEETS -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="settingsModal"></div>
+    <div class="modal-content modal-wide">
+      <div class="modal-header">
+        <h3>Cài đặt AI News Analyst · n8n · Google Sheets</h3>
+        <button class="icon-btn" data-close="settingsModal">✕</button>
+      </div>
+
+      <div class="settings-grid">
+        <!-- AI CONFIG -->
+        <form id="settingsForm" class="form-stack">
+          <h4>1. Cấu hình AI Local (Ollama) &amp; Cloud API</h4>
+          <label>
+            <span>Chế độ AI</span>
+            <select id="cfgAiProvider" class="select-input full">
+              <option value="ollama">Ollama Local AI (Chạy trên máy · 0đ mãi mãi · Khuyên dùng)</option>
+              <option value="ollama-batch">Ollama Local AI (Tự phân tích Top 5 khi quét · Chậm hơn)</option>
+              <option value="local">Local Rule Engine (Siêu nhanh · Không dùng LLM)</option>
+              <option value="gemini">Google Gemini API (Cloud)</option>
+              <option value="openai">OpenAI API (Cloud)</option>
+            </select>
+          </label>
+          <label>
+            <span>Model Ollama trên máy <small id="ollamaStatusText" class="muted"></small></span>
+            <div style="display:flex; gap:8px;">
+              <select id="cfgOllamaModel" class="select-input full">
+                <option value="qwen3-vl:4b-instruct">qwen3-vl:4b-instruct</option>
+              </select>
+              <button id="btnCheckOllama" type="button" class="btn btn-ghost" style="white-space:nowrap;">Kiểm tra</button>
+            </div>
+          </label>
+          <label>
+            <span>Địa chỉ Ollama Local</span>
+            <input id="cfgOllamaUrl" type="url" class="text-input full" value="http://127.0.0.1:11434" />
+          </label>
+          <label class="checkbox-row">
+            <input id="cfgAutoScan" type="checkbox" checked />
+            <span>Tự động quét tin trên máy mỗi ngày (07:00 · 12:00 · 18:00) &amp; lưu lịch sử local</span>
+          </label>
+          <label>
+            <span>Gemini API Key (tùy chọn) <small id="geminiKeyState" class="muted"></small></span>
+            <input id="cfgGeminiKey" type="password" class="text-input full" placeholder="Chỉ cần nếu dùng Cloud Gemini (AIza...)" />
+          </label>
+          <label>
+            <span>OpenAI API Key (tùy chọn) <small id="openaiKeyState" class="muted"></small></span>
+            <input id="cfgOpenaiKey" type="password" class="text-input full" placeholder="Chỉ cần nếu dùng Cloud OpenAI (sk-...)" />
+          </label>
+
+          <h4 style="margin-top: 10px;">2. Kết nối Google Sheets Database</h4>
+          <label>
+            <span>Google Apps Script Web App URL</span>
+            <input id="cfgSheetsUrl" type="url" class="text-input full" placeholder="https://script.google.com/macros/s/.../exec" />
+          </label>
+          <label class="checkbox-row">
+            <input id="cfgAutoSync" type="checkbox" />
+            <span>Tự động đồng bộ Top 10 lên Google Sheets mỗi khi quét tin</span>
+          </label>
+
+          <div class="modal-footer" style="justify-content: flex-start;">
+            <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+          </div>
+        </form>
+
+        <!-- N8N & SHEETS GUIDE -->
+        <div class="integration-box">
+          <h4>3. Tích hợp n8n Orchestrator</h4>
+          <p class="muted">
+            Tải file workflow JSON đã dựng sẵn toàn bộ các node (Schedule → 7 nguồn RSS/Trends/YouTube → Gom sự kiện → Gemini AI → Hậu kiểm 3 cấp → Google Sheets → Webhook Dashboard) để Import 1 chạm vào n8n:
+          </p>
+          <div class="btn-row">
+            <a href="/api/export/n8n" class="btn btn-primary">Tải n8n Workflow (.json)</a>
+            <button id="btnCopyWebhook" type="button" class="btn btn-ghost">Copy Webhook URL</button>
+          </div>
+          <code class="code-line">POST http://127.0.0.1:3200/api/webhook/n8n</code>
+
+          <h4 style="margin-top: 16px;">4. Google Apps Script (Đồng bộ Sheets 2 phút)</h4>
+          <p class="muted">
+            Mở Google Sheets → <strong>Extensions → Apps Script</strong> → dán đoạn mã bên dưới → <strong>Deploy → Web App (Anyone)</strong> rồi dán URL vào ô bên trái:
+          </p>
+          <div class="btn-row">
+            <button id="btnCopyAppsScript" type="button" class="btn btn-ghost">Copy mã Apps Script (.gs)</button>
+          </div>
+          <pre id="appsScriptPreview" class="code-preview"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

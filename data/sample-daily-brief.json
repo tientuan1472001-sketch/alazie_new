@@ -1,0 +1,317 @@
+{
+  "generatedAt": "2026-12-04T08:00:00.000Z",
+  "mode": "sample-editorial-brief",
+  "aiProviderUsed": "AI News Analyst (Mẫu chuẩn biên tập 3 cấp xác minh)",
+  "stats": {
+    "totalSources": 20,
+    "succeededSources": 20,
+    "totalRawItems": 184,
+    "totalClusters": 42,
+    "verifiedCount": 5,
+    "reportedCount": 3,
+    "unverifiedCount": 2
+  },
+  "topTopics": [
+    {
+      "rank": 1,
+      "id": "sample-evt-01",
+      "topicTitle": "Người đàn ông kịp thời kéo nạn nhân thoát khỏi đường ray trước khi tàu hỏa lao tới",
+      "category": "Giao thông - Đô thị",
+      "summary": "Camera hành trình và nhân chứng ghi lại khoảnh khắc một người dân lao ra kéo người gặp nạn khỏi đường ngang dân sinh chỉ vài giây trước khi đoàn tàu đi qua. Chính quyền địa phương và ngành đường sắt đã xác nhận sự việc và đề xuất khen thưởng đột xuất.",
+      "trendStatus": "Đang tăng",
+      "trendReason": "6 báo chính thống đăng liên tiếp trong 4 giờ qua, trùng nhóm từ khóa tăng nhanh trên Google Trends VN (50K+ lượt tìm).",
+      "verificationStatus": "Đã xác minh",
+      "verificationCode": "VERIFIED",
+      "verifiedFacts": [
+        "VnExpress, Tuổi Trẻ, Dân Trí, Lao Động và VTV24 cùng xác nhận địa điểm, thời gian và danh tính người cứu nạn.",
+        "UBND địa phương đã xác nhận sự việc và thông báo đề xuất khen thưởng hành động dũng cảm."
+      ],
+      "unconfirmedDetails": [
+        "Nguyên nhân vì sao nạn nhân đứng giữa đường ray vẫn đang được cơ quan chức năng ghi nhận thêm từ gia đình."
+      ],
+      "editorialGuardrail": "Có thể lên video ngay. Tập trung tôn vinh hành động kịp thời và cảnh báo an toàn đường ngang dân sinh; không suy đoán đời tư nạn nhân.",
+      "scoreBreakdown": {
+        "heat": 24,
+        "impact": 22,
+        "engagement": 19,
+        "credibility": 15,
+        "visualPotential": 15
+      },
+      "priorityScore": 95,
+      "priorityReason": "Hội tụ đủ 3 yếu tố vàng: độ xác minh tuyệt đối từ 6 nguồn Tier 1, hình ảnh hiện trường mạnh và thông điệp nhân văn + cảnh báo an toàn cao.",
+      "recommendedFormat": "Social Storytelling",
+      "formatReason": "Khoảnh khắc cứu người kịch tính trong vài giây cực hợp kể chuyện ngắn 60-75 giây kết hợp bài học an toàn đường sắt.",
+      "contentIdea": {
+        "hook3s": "Chỉ chậm đúng 2 giây thôi, hậu quả đã không thể tưởng tượng nổi — nhưng hành động của người đàn ông này đã cứu sống một mạng người.",
+        "titleOptions": [
+          "Khoảnh khắc 2 giây sinh tử trên đường ray và hành động khiến cả mạng xã hội nể phục",
+          "Cứu người ngay trước mũi tàu hỏa: Một quyết định trong tích tắc và lời cảnh tỉnh đường ngang",
+          "Toàn cảnh pha cứu người nghẹt thở trên đường sắt được cơ quan chức năng xác nhận khen thưởng"
+        ],
+        "storyAngle": "Không chỉ kể lại clip giải cứu, kết nối thêm con số cảnh báo tai nạn tại các lối đi tự mở cắt ngang đường sắt để tăng giá trị thực tế.",
+        "outline": [
+          "0-3s (Hook): Mở bằng nhịp đếm 2 giây sinh tử tại đường ngang dân sinh.",
+          "3-25s (Diễn biến xác thực): Kể lại khoảnh khắc phát hiện & kéo người khỏi đường ray theo xác nhận của VnExpress/Tuổi Trẻ.",
+          "25-48s (Bối cảnh an toàn): Nêu phản hồi khen thưởng từ chính quyền + 2 nguyên tắc an toàn bắt buộc khi qua đường sắt.",
+          "48-60s (Kết mở): Tri ân người hùng đời thường & đặt câu hỏi về việc rào chắn lối đi tự mở."
+        ],
+        "ctaQuestion": "Theo bạn, cần giải pháp mạnh tay nào để xóa bỏ hoàn toàn các lối đi tự mở nguy hiểm qua đường sắt?",
+        "searchKeywords": ["cuu nguoi duong sat", "tau hoa duong ngang dan sinh", "khen thuong cuu nguoi"]
+      },
+      "analysisEngine": "Sample Editorial Benchmark",
+      "productionStatus": "Chờ duyệt",
+      "evidence": {
+        "articleCount": 7,
+        "uniqueOutletCount": 6,
+        "outlets": ["VnExpress", "Tuổi Trẻ", "Thanh Niên", "Dân Trí", "Lao Động", "Google Trends VN"],
+        "platforms": ["Báo điện tử", "Google Trends", "YouTube"],
+        "tier1Outlets": ["VnExpress", "Tuổi Trẻ", "Thanh Niên", "Dân Trí", "Lao Động"],
+        "tier2Outlets": [],
+        "tier3Outlets": ["Google Trends VN"],
+        "hasGoogleTrends": true,
+        "approxTraffic": "50K+",
+        "firstSeenAt": "2026-12-04T02:15:00.000Z",
+        "lastSeenAt": "2026-12-04T06:40:00.000Z",
+        "imageUrl": "",
+        "articles": [
+          {
+            "title": "Kịp thời kéo người thoát khỏi đường ray trước khi tàu hỏa lao tới",
+            "outlet": "VnExpress",
+            "platform": "Báo điện tử",
+            "tier": "tier1",
+            "url": "https://vnexpress.net/thoi-su",
+            "publishedAt": "2026-12-04T06:40:00.000Z"
+          },
+          {
+            "title": "Đề xuất khen thưởng người đàn ông dũng cảm cứu người trên đường sắt",
+            "outlet": "Tuổi Trẻ",
+            "platform": "Báo điện tử",
+            "tier": "tier1",
+            "url": "https://tuoitre.vn/thoi-su.htm",
+            "publishedAt": "2026-12-04T05:50:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "id": "sample-evt-02",
+      "topicTitle": "Áp dụng mức phạt mới với lỗi không chấp hành tín hiệu đèn giao thông và cách nhận diện đèn lỗi",
+      "category": "Giao thông - Đô thị",
+      "summary": "Nhiều người đi đường quan tâm việc xử phạt tăng mạnh lỗi vượt đèn đỏ và thắc mắc trường hợp đèn tín hiệu bị lỗi nhảy giây đột ngột sẽ được xử lý ra sao. Đại diện Cục CSGT đã chính thức giải đáp quy trình rà soát camera trước khi lập biên bản phạt nguội.",
+      "trendStatus": "Đang tăng",
+      "trendReason": "5 báo chính thống đăng bài giải đáp trong 6 giờ qua + nhiều video hỏi đáp trên TikTok/YouTube.",
+      "verificationStatus": "Đã xác minh",
+      "verificationCode": "VERIFIED",
+      "verifiedFacts": [
+        "Cục CSGT thông tin chính thức trên VnExpress, Thanh Niên, Dân Trí về quy trình rà soát kỹ hình ảnh trước khi gửi thông báo phạt nguội.",
+        "Trường hợp đèn tín hiệu gặp sự cố kỹ thuật, người dân không bị xử phạt oan và có quyền phản ánh qua đường dây nóng."
+      ],
+      "unconfirmedDetails": [
+        "Một số bài đăng trên mạng xã hội lan truyền con số phạt sai lệch đối với xe máy điện cần được đính chính theo nghị định hiện hành."
+      ],
+      "editorialGuardrail": "Dẫn đúng khung phạt theo văn bản chính thức do báo Tier 1 trích dẫn; nhấn mạnh rõ quyền phản ánh của người dân khi đèn lỗi.",
+      "scoreBreakdown": {
+        "heat": 22,
+        "impact": 25,
+        "engagement": 18,
+        "credibility": 14,
+        "visualPotential": 13
+      },
+      "priorityScore": 92,
+      "priorityReason": "Tác động trực tiếp đến 100% người tham gia giao thông mỗi ngày, tỷ lệ lưu video & chia sẻ cho người thân rất cao.",
+      "recommendedFormat": "News Explainer",
+      "formatReason": "Cần giải thích rõ 3 tình huống dễ hiểu nhầm (đèn vàng, đèn lỗi nhảy giây, phạt nguội) trong 90-120 giây kèm đồ họa trực quan.",
+      "contentIdea": {
+        "hook3s": "Nếu đèn đỏ bất ngờ nhảy giây lỗi đúng lúc bạn đang qua ngã tư, liệu có bị phạt nguội hàng chục triệu đồng không?",
+        "titleOptions": [
+          "Đèn giao thông lỗi nhảy giây có bị phạt nguội vượt đèn đỏ không? CSGT chính thức giải đáp",
+          "3 điều người đi xe máy & ô tô BẮT BUỘC biết về mức phạt đèn đỏ mới",
+          "Giải mã nỗi lo phạt nguội vượt đèn đỏ: Cách xử lý nếu gặp đèn tín hiệu lỗi"
+        ],
+        "storyAngle": "Làm video kiểu 'Cẩm nang 90 giây tránh mất tiền oan': giải đáp thẳng nỗi lo thực tế của tài xế dựa trên phát ngôn chính thức của CSGT.",
+        "outline": [
+          "0-3s (Hook): Đặt thẳng tình huống đèn nhảy lỗi ai cũng từng lo lắng.",
+          "3-30s (Xác minh chính thức): Trích giải đáp của Cục CSGT về quy trình kiểm duyệt camera & không phạt oan khi đèn hỏng.",
+          "30-65s (Hướng dẫn thực tế): 3 bước cần làm ngay nếu gặp đèn lỗi hoặc nhận thông báo phạt nguội nghi nhầm.",
+          "65-80s (CTA): Nhắc lưu video và hỏi trải nghiệm thực tế tại các ngã tư."
+        ],
+        "ctaQuestion": "Khu vực bạn sống có ngã tư nào đèn tín hiệu hay bị lỗi nhảy giây không? Chia sẻ để mọi người cùng cảnh giác nhé!",
+        "searchKeywords": ["muc phat vuot den do", "den tin hieu loi phat nguoi", "cuc csgt giai dap"]
+      },
+      "analysisEngine": "Sample Editorial Benchmark",
+      "productionStatus": "Chờ duyệt",
+      "evidence": {
+        "articleCount": 5,
+        "uniqueOutletCount": 5,
+        "outlets": ["VnExpress", "Thanh Niên", "Dân Trí", "VietNamNet", "YouTube VTV24"],
+        "platforms": ["Báo điện tử", "YouTube"],
+        "tier1Outlets": ["VnExpress", "Thanh Niên", "Dân Trí", "VietNamNet", "YouTube VTV24"],
+        "tier2Outlets": [],
+        "tier3Outlets": [],
+        "hasGoogleTrends": false,
+        "approxTraffic": null,
+        "firstSeenAt": "2026-12-04T01:30:00.000Z",
+        "lastSeenAt": "2026-12-04T06:10:00.000Z",
+        "imageUrl": "",
+        "articles": [
+          {
+            "title": "CSGT giải đáp việc xử lý trường hợp đèn tín hiệu giao thông gặp sự cố",
+            "outlet": "Thanh Niên",
+            "platform": "Báo điện tử",
+            "tier": "tier1",
+            "url": "https://thanhnien.vn/thoi-su.htm",
+            "publishedAt": "2026-12-04T06:10:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "id": "sample-evt-03",
+      "topicTitle": "Cơ quan chức năng vào cuộc xác minh phản ánh về cơ sở thẩm mỹ quảng cáo vượt phép",
+      "category": "Y tế - Đời sống",
+      "summary": "Một số khách hàng phản ánh gặp biến chứng sau khi làm dịch vụ tại một cơ sở thẩm mỹ được quảng cáo rầm rộ trên mạng xã hội. Sở Y tế cho biết đã tiếp nhận thông tin và đang kiểm tra hồ sơ cấp phép, chưa công bố kết luận cuối cùng.",
+      "trendStatus": "Đang tăng",
+      "trendReason": "3 báo bắt đầu đưa tin trong 5 giờ qua sau khi nhiều bài phản ánh lan truyền trên mạng xã hội.",
+      "verificationStatus": "Đang được đưa tin",
+      "verificationCode": "REPORTED",
+      "verifiedFacts": [
+        "Tuổi Trẻ và Dân Trí ghi nhận Sở Y tế đã tiếp nhận phản ánh và cử tổ công tác kiểm tra cơ sở liên quan.",
+        "Thông tin phản ánh từ phía khách hàng đã được báo chí tiếp cận ban đầu."
+      ],
+      "unconfirmedDetails": [
+        "Chưa có kết luận chính thức từ Sở Y tế về mức độ sai phạm chuyên môn hay nguyên nhân y khoa dẫn đến biến chứng.",
+        "Các con số bồi thường và bình luận tố cáo thêm trên mạng xã hội chưa được kiểm chứng."
+      ],
+      "editorialGuardrail": "BẮT BUỘC DẪN NGUỒN CẨN TRỌNG: Nói rõ 'theo phản ánh của khách hàng' và 'Sở Y tế đang kiểm tra làm rõ'. Không kết luận sai phạm hoặc nêu đích danh cáo buộc chưa có kết luận thanh tra.",
+      "scoreBreakdown": {
+        "heat": 19,
+        "impact": 22,
+        "engagement": 16,
+        "credibility": 10,
+        "visualPotential": 12
+      },
+      "priorityScore": 79,
+      "priorityReason": "Chủ đề cảnh báo sức khỏe & làm đẹp rất được quan tâm, nhưng đang ở trạng thái kiểm tra nên cần chọn góc cảnh báo an toàn thay vì quy kết.",
+      "recommendedFormat": "News Explainer",
+      "formatReason": "Kết hợp cập nhật ngắn diễn biến đang xác minh với 3 cách tra cứu giấy phép phòng khám thẩm mỹ chính thức của Sở Y tế.",
+      "contentIdea": {
+        "hook3s": "Thêm một vụ việc cơ sở thẩm mỹ bị phản ánh đang được Sở Y tế vào cuộc kiểm tra — và đây là cách mất đúng 30 giây để bạn tự kiểm tra nơi mình sắp làm đẹp có giấy phép hay không.",
+        "titleOptions": [
+          "Sở Y tế vào cuộc kiểm tra phản ánh thẩm mỹ: 3 cách tự check giấy phép trước khi xuống tiền",
+          "Cảnh báo làm đẹp theo quảng cáo MXH: Điều cần kiểm tra ngay sau vụ việc đang được xác minh",
+          "Đang xác minh phản ánh cơ sở thẩm mỹ: Đừng tin mỗi lượt xem TikTok!"
+        ],
+        "storyAngle": "Chuyển trọng tâm từ 'phốt chưa kết luận' sang 'công cụ tự bảo vệ cho người xem' (cách tra cứu cổng thông tin Sở Y tế + dấu hiệu nhận biết spa làm chui dịch vụ xâm lấn).",
+        "outline": [
+          "0-3s (Hook): Nêu thực tế vụ việc đang được Sở Y tế xác minh làm rõ.",
+          "3-20s (Thông tin đã rõ / chưa rõ): Tóm lược phản ánh theo báo chí và khẳng định đang chờ kết luận chính thức.",
+          "20-55s (Giá trị cốt lõi): Hướng dẫn 3 dấu hiệu phân biệt spa chăm sóc da với phòng khám chuyên khoa được phép xâm lấn.",
+          "55-70s (CTA): Nhắc người xem chia sẻ cho người thân chuẩn bị làm đẹp."
+        ],
+        "ctaQuestion": "Bạn thường kiểm tra tiêu chí nào đầu tiên trước khi chọn một cơ sở thẩm mỹ?",
+        "searchKeywords": ["so y te kiem tra co so tham my", "tra cuu giay phep phong kham tham my", "bien chung tham my"]
+      },
+      "analysisEngine": "Sample Editorial Benchmark",
+      "productionStatus": "Chờ duyệt",
+      "evidence": {
+        "articleCount": 4,
+        "uniqueOutletCount": 3,
+        "outlets": ["Tuổi Trẻ", "Dân Trí", "Kenh14"],
+        "platforms": ["Báo điện tử", "TikTok / Facebook"],
+        "tier1Outlets": ["Tuổi Trẻ", "Dân Trí"],
+        "tier2Outlets": ["Kenh14"],
+        "tier3Outlets": [],
+        "hasGoogleTrends": false,
+        "approxTraffic": null,
+        "firstSeenAt": "2026-12-04T03:00:00.000Z",
+        "lastSeenAt": "2026-12-04T06:30:00.000Z",
+        "imageUrl": "",
+        "articles": [
+          {
+            "title": "Sở Y tế vào cuộc xác minh phản ánh liên quan đến một cơ sở thẩm mỹ",
+            "outlet": "Dân Trí",
+            "platform": "Báo điện tử",
+            "tier": "tier1",
+            "url": "https://dantri.com.vn/suc-khoe.htm",
+            "publishedAt": "2026-12-04T06:30:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "id": "sample-evt-04",
+      "topicTitle": "Tin đồn lan truyền trên TikTok về việc 'thay đổi đột ngột quy định thu phí ngân hàng từ tuần tới'",
+      "category": "Kinh tế - Tiêu dùng",
+      "summary": "Nhiều video ngắn trên TikTok và bài đăng Facebook lan truyền ảnh chụp màn hình chưa rõ nguồn gốc cho rằng toàn bộ giao dịch chuyển khoản nhỏ lẻ sẽ bị thu phí mới từ tuần sau. Hiện chưa có bất kỳ ngân hàng hay báo chí chính thống nào xác nhận.",
+      "trendStatus": "Đang tăng",
+      "trendReason": "Lượt tìm kiếm tăng nhanh trên Google Trends và xuất hiện nhiều video cắt ghép trên TikTok/Facebook trong 3 giờ qua.",
+      "verificationStatus": "Chưa xác minh",
+      "verificationCode": "UNVERIFIED",
+      "verifiedFacts": [
+        "Tín hiệu chỉ mới ghi nhận từ video lan truyền trên TikTok/Facebook và lượt tìm kiếm tăng trên Google Trends."
+      ],
+      "unconfirmedDetails": [
+        "Hoàn toàn chưa có thông báo chính thức từ Ngân hàng Nhà nước hoặc các ngân hàng thương mại.",
+        "Ảnh chụp màn hình đang chia sẻ bị cắt mất ngày tháng và tên đơn vị phát hành — có dấu hiệu dễ gây hiểu nhầm hoặc câu view."
+      ],
+      "editorialGuardrail": "CẢNH BÁO NGHIÊM NGẶT: TUYỆT ĐỐI KHÔNG đưa tin như thể sắp thu phí thật! Nếu sản xuất video, CHỈ làm góc độ 'Kiểm chứng & Cảnh báo tin chưa xác thực' để bảo vệ người xem.",
+      "scoreBreakdown": {
+        "heat": 20,
+        "impact": 18,
+        "engagement": 15,
+        "credibility": 3,
+        "visualPotential": 9
+      },
+      "priorityScore": 65,
+      "priorityReason": "Sức lan truyền MXH mạnh nhưng bị hạ điểm mạnh ở tiêu chí Kiểm chứng (3/15) vì hoàn toàn chưa có nguồn báo chính thống xác nhận.",
+      "recommendedFormat": "Social Storytelling",
+      "formatReason": "Không phù hợp làm tin nóng khẳng định; chỉ nên làm video ngắn 45s dạng Fact-check cảnh báo người xem kiểm tra trực tiếp trên app ngân hàng chính chủ.",
+      "contentIdea": {
+        "hook3s": "Khoan hoang mang trước tin đồn 'tuần sau chuyển khoản sẽ bị thu phí mới' đang rầm rộ trên TikTok — mình vừa kiểm tra các nguồn chính thống và đây là sự thật.",
+        "titleOptions": [
+          "Thực hư tin đồn thu phí chuyển khoản ngân hàng đang lan truyền trên TikTok?",
+          "Khoan tin vội ảnh chụp thu phí chuyển khoản: 2 điểm bất thường cần kiểm chứng",
+          "Kiểm chứng tin nóng hôm nay: Có thật ngân hàng sắp thu phí chuyển khoản nhỏ lẻ?"
+        ],
+        "storyAngle": "Đóng vai người gác cổng thông tin đáng tin cậy cho khán giả: chỉ cách phân biệt ảnh cắt ghép câu view với thông báo chính thức từ ngân hàng.",
+        "outline": [
+          "0-4s (Hook): Gọi thẳng tên tin đồn đang gây hoang mang và nhắc 'khoan chia sẻ vội'.",
+          "4-20s (Kiểm chứng): Khẳng định đến thời điểm hiện tại chưa có thông báo chính thức nào từ Ngân hàng Nhà nước hay báo chính thống.",
+          "20-40s (Hướng dẫn): Chỉ 2 cách tự check biểu phí chuẩn ngay trên app ngân hàng hoặc website chính chủ.",
+          "40-50s (CTA): Hỏi khán giả có thấy tin đồn này xuất hiện trên trang cá nhân không."
+        ],
+        "ctaQuestion": "Bạn đã thấy tin đồn này trên bảng tin chưa? Nhắn xuống bên dưới để mọi người cùng cảnh giác nhé!",
+        "searchKeywords": ["bieu phi chuyen khoan ngan hang", "ngan hang nha nuoc thong bao", "kiem chung tin don"]
+      },
+      "analysisEngine": "Sample Editorial Benchmark",
+      "productionStatus": "Chờ duyệt",
+      "evidence": {
+        "articleCount": 2,
+        "uniqueOutletCount": 2,
+        "outlets": ["Google Trends VN", "Mạng xã hội (TikTok/Facebook)"],
+        "platforms": ["Google Trends", "TikTok / Facebook"],
+        "tier1Outlets": [],
+        "tier2Outlets": [],
+        "tier3Outlets": ["Google Trends VN", "Mạng xã hội (TikTok/Facebook)"],
+        "hasGoogleTrends": true,
+        "approxTraffic": "20K+",
+        "firstSeenAt": "2026-12-04T04:15:00.000Z",
+        "lastSeenAt": "2026-12-04T07:10:00.000Z",
+        "imageUrl": "",
+        "articles": [
+          {
+            "title": "Từ khóa 'thu phí chuyển khoản ngân hàng tuần tới' tăng đột biến trên MXH",
+            "outlet": "Google Trends VN",
+            "platform": "Google Trends",
+            "tier": "tier3",
+            "url": "https://trends.google.com/trending?geo=VN",
+            "publishedAt": "2026-12-04T07:10:00.000Z"
+          }
+        ]
+      }
+    }
+  ]
+}

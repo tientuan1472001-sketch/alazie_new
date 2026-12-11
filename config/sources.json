@@ -1,0 +1,273 @@
+{
+  "settings": {
+    "timezone": "Asia/Ho_Chi_Minh",
+    "maxItemsPerSource": 18,
+    "lookbackHours": 48,
+    "topTopicsCount": 10,
+    "autoScanCronHours": [7, 12, 18],
+    "defaultAiProvider": "local",
+    "geminiModel": "gemini-2.5-flash",
+    "openaiModel": "gpt-4o-mini"
+  },
+  "sourceTiers": {
+    "tier1": {
+      "label": "Báo chính thống (Độ tin cậy cao)",
+      "trustScore": 1.0,
+      "canVerify": true
+    },
+    "tier2": {
+      "label": "Báo tổng hợp / Đời sống / Giải trí",
+      "trustScore": 0.72,
+      "canVerify": false
+    },
+    "tier3": {
+      "label": "Mạng xã hội / Xu hướng / Cộng đồng",
+      "trustScore": 0.35,
+      "canVerify": false
+    }
+  },
+  "sources": [
+    {
+      "id": "vnexpress-thoisu",
+      "name": "VnExpress - Thời sự",
+      "outlet": "VnExpress",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Xã hội",
+      "type": "rss",
+      "url": "https://vnexpress.net/rss/thoi-su.rss",
+      "enabled": true
+    },
+    {
+      "id": "vnexpress-phapluat",
+      "name": "VnExpress - Pháp luật",
+      "outlet": "VnExpress",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Pháp luật",
+      "type": "rss",
+      "url": "https://vnexpress.net/rss/phap-luat.rss",
+      "enabled": true
+    },
+    {
+      "id": "vnexpress-kinhdoanh",
+      "name": "VnExpress - Kinh doanh",
+      "outlet": "VnExpress",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Kinh tế - Tiêu dùng",
+      "type": "rss",
+      "url": "https://vnexpress.net/rss/kinh-doanh.rss",
+      "enabled": true
+    },
+    {
+      "id": "vnexpress-thegioi",
+      "name": "VnExpress - Thế giới",
+      "outlet": "VnExpress",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Quốc tế",
+      "type": "rss",
+      "url": "https://vnexpress.net/rss/the-gioi.rss",
+      "enabled": true
+    },
+    {
+      "id": "vnexpress-giaitri",
+      "name": "VnExpress - Giải trí",
+      "outlet": "VnExpress",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Giải trí - Văn hóa",
+      "type": "rss",
+      "url": "https://vnexpress.net/rss/giai-tri.rss",
+      "enabled": true
+    },
+    {
+      "id": "tuoitre-thoisu",
+      "name": "Tuổi Trẻ - Thời sự",
+      "outlet": "Tuổi Trẻ",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Xã hội",
+      "type": "rss",
+      "url": "https://tuoitre.vn/rss/thoi-su.rss",
+      "enabled": true
+    },
+    {
+      "id": "tuoitre-phapluat",
+      "name": "Tuổi Trẻ - Pháp luật",
+      "outlet": "Tuổi Trẻ",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Pháp luật",
+      "type": "rss",
+      "url": "https://tuoitre.vn/rss/phap-luat.rss",
+      "enabled": true
+    },
+    {
+      "id": "tuoitre-kinhdoanh",
+      "name": "Tuổi Trẻ - Kinh doanh",
+      "outlet": "Tuổi Trẻ",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Kinh tế - Tiêu dùng",
+      "type": "rss",
+      "url": "https://tuoitre.vn/rss/kinh-doanh.rss",
+      "enabled": true
+    },
+    {
+      "id": "thanhnien-thoisu",
+      "name": "Thanh Niên - Thời sự",
+      "outlet": "Thanh Niên",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Xã hội",
+      "type": "rss",
+      "url": "https://thanhnien.vn/rss/thoi-su.rss",
+      "enabled": true
+    },
+    {
+      "id": "thanhnien-doisong",
+      "name": "Thanh Niên - Đời sống",
+      "outlet": "Thanh Niên",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Y tế - Đời sống",
+      "type": "rss",
+      "url": "https://thanhnien.vn/rss/doi-song.rss",
+      "enabled": true
+    },
+    {
+      "id": "dantri-xahoi",
+      "name": "Dân Trí - Xã hội",
+      "outlet": "Dân Trí",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Xã hội",
+      "type": "rss",
+      "url": "https://dantri.com.vn/rss/xa-hoi.rss",
+      "enabled": true
+    },
+    {
+      "id": "dantri-phapluat",
+      "name": "Dân Trí - Pháp luật",
+      "outlet": "Dân Trí",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Pháp luật",
+      "type": "rss",
+      "url": "https://dantri.com.vn/rss/phap-luat.rss",
+      "enabled": true
+    },
+    {
+      "id": "vietnamnet-thoisu",
+      "name": "VietNamNet - Thời sự",
+      "outlet": "VietNamNet",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Xã hội",
+      "type": "rss",
+      "url": "https://vietnamnet.vn/rss/thoi-su.rss",
+      "enabled": true
+    },
+    {
+      "id": "laodong-xahoi",
+      "name": "Lao Động - Xã hội",
+      "outlet": "Lao Động",
+      "platform": "Báo điện tử",
+      "tier": "tier1",
+      "categoryHint": "Xã hội",
+      "type": "rss",
+      "url": "https://laodong.vn/rss/xa-hoi.rss",
+      "enabled": true
+    },
+    {
+      "id": "kenh14-xahoi",
+      "name": "Kenh14 - Xã hội & Đời sống",
+      "outlet": "Kenh14",
+      "platform": "Báo điện tử",
+      "tier": "tier2",
+      "categoryHint": "Giải trí - Văn hóa",
+      "type": "rss",
+      "url": "https://kenh14.vn/rss/xa-hoi.rss",
+      "enabled": true
+    },
+    {
+      "id": "cafef-thoisu",
+      "name": "CafeF - Kinh tế & Đời sống",
+      "outlet": "CafeF",
+      "platform": "Báo điện tử",
+      "tier": "tier2",
+      "categoryHint": "Kinh tế - Tiêu dùng",
+      "type": "rss",
+      "url": "https://cafef.vn/thoi-su.rss",
+      "enabled": true
+    },
+    {
+      "id": "google-trends-vn",
+      "name": "Google Trends Việt Nam (Hàng ngày)",
+      "outlet": "Google Trends",
+      "platform": "Google Trends",
+      "tier": "tier3",
+      "categoryHint": "Xu hướng",
+      "type": "google-trends-rss",
+      "url": "https://trends.google.com/trending/rss?geo=VN",
+      "enabled": true
+    },
+    {
+      "id": "google-news-vn-top",
+      "name": "Google News Việt Nam - Tin nổi bật",
+      "outlet": "Google News",
+      "platform": "Báo điện tử",
+      "tier": "tier2",
+      "categoryHint": "Xã hội",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss?hl=vi&gl=VN&ceid=VN:vi",
+      "enabled": true
+    },
+    {
+      "id": "tiktok-viral-vn",
+      "name": "TikTok Radar VN - Clip & Sự việc viral",
+      "outlet": "TikTok VN",
+      "platform": "TikTok",
+      "tier": "tier3",
+      "categoryHint": "Xã hội",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss/search?q=TikTok+when:2d&hl=vi&gl=VN&ceid=VN:vi",
+      "enabled": true
+    },
+    {
+      "id": "tiktok-tranh-cai-vn",
+      "name": "TikTok Radar VN - TikToker & Tranh cãi",
+      "outlet": "TikTok VN",
+      "platform": "TikTok",
+      "tier": "tier3",
+      "categoryHint": "Giải trí - Văn hóa",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss/search?q=TikToker+OR+%22tr%C3%AAn+TikTok%22+when:3d&hl=vi&gl=VN&ceid=VN:vi",
+      "enabled": true
+    },
+    {
+      "id": "facebook-radar-vn",
+      "name": "Facebook & MXH Radar VN - Clip xôn xao",
+      "outlet": "Mạng xã hội VN",
+      "platform": "Facebook",
+      "tier": "tier3",
+      "categoryHint": "Xã hội",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss/search?q=%22x%C3%B4n+xao%22+OR+%22lan+truy%E1%BB%81n%22+clip+when:2d&hl=vi&gl=VN&ceid=VN:vi",
+      "enabled": true
+    },
+    {
+      "id": "youtube-news-vtv24",
+      "name": "YouTube - VTV24 Tin tức",
+      "outlet": "YouTube VTV24",
+      "platform": "YouTube",
+      "tier": "tier1",
+      "categoryHint": "Xã hội",
+      "type": "youtube-rss",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCabsTV34JwALXKGMqHpvUiA",
+      "enabled": true
+    }
+  ]
+}

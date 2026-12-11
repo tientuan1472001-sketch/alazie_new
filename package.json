@@ -1,0 +1,14 @@
+{
+  "name": "ai-news-intelligence-system",
+  "version": "1.0.0",
+  "description": "AI News Intelligence System - Tìm kiếm, gom sự kiện, kiểm chứng 3 cấp, chấm điểm và đề xuất tin tức đáng làm video mỗi ngày",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/server.js",
+    "scan": "bun run src/cli-scan.js",
+    "test": "bun run src/test-pipeline.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
